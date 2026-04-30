@@ -400,6 +400,20 @@
               <button type="button" id="inc-children" aria-label="plus">+</button>
             </div>
           </div>
+
+          <div>
+            <label>Tip meniu</label>
+            <div class="pill-group">
+              <label class="pill">
+                <input type="radio" name="menu" value="Standard" checked>
+                <span class="pill-label">Standard</span>
+              </label>
+              <label class="pill">
+                <input type="radio" name="menu" value="Vegetarian">
+                <span class="pill-label">Vegetarian</span>
+              </label>
+            </div>
+          </div>
         </div>
 
         <button class="submit" type="submit" id="submitBtn">Trimite confirmarea</button>
@@ -480,11 +494,13 @@
     if (!name) { showError('Te rugăm să completezi numele.'); return; }
     if (!attending) { showError('Te rugăm să alegi dacă vii sau nu.'); return; }
 
+    const menuRadio = document.querySelector('input[name="menu"]:checked');
     const data = {
       name: name,
       attending: attending.value,
       guests:   attending.value === 'Da' ? document.getElementById('guests').value   : '',
       children: attending.value === 'Da' ? document.getElementById('children').value : '',
+      menu:     attending.value === 'Da' ? (menuRadio ? menuRadio.value : 'Standard') : '',
     };
 
     if (APPS_SCRIPT_URL === 'PASTE_URL_HERE') {
