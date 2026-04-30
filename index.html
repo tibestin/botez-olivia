@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#fbf3ed">
+<title>Confirmare prezență — Botezul Oliviei Ilaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:        #fbf3ed;
+    --cream-deep:   #f3e8db;
+    --paper:        #fdf8f3;
+    --pink-pale:    #f8e2dd;
+    --pink-soft:    #f2c9c5;
+    --coral:        #d86e6e;
+    --coral-deep:   #b45252;
+    --rose-deep:    #9c4855;
+    --text:         #322826;
+    --text-soft:    #6e5f57;
+    --gold:         #b48a52;
+    --shadow:       0 8px 26px -10px rgba(80, 50, 40, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Lato', system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse 800px 600px at top, rgba(248,226,221,.55), transparent 70%),
+      radial-gradient(ellipse 700px 500px at bottom, rgba(242,201,197,.30), transparent 70%),
+      var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 32px 18px 60px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--paper);
+    border-radius: 22px;
+    padding: 36px 28px 38px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(28px);
+    z-index: 0;
+  }
+  .card::before {
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(248,170,170,.55), transparent 70%);
+    top: -80px; left: -50px;
+  }
+  .card::after {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(242,201,197,.5), transparent 70%);
+    bottom: -90px; right: -60px;
+  }
+
+  .heart {
+    position: absolute;
+    color: var(--pink-soft);
+    font-size: 18px;
+    opacity: .7;
+    z-index: 0;
+  }
+  .heart.h1 { top: 30px;  right: 28px; transform: rotate(15deg); }
+  .heart.h2 { top: 70px;  right: 60px; font-size: 14px; opacity: .55; }
+  .heart.h3 { top: 50px;  left:  42px; font-size: 14px; transform: rotate(-12deg); opacity: .55; }
+  .heart.h4 { top: 110px; left:  24px; font-size: 11px; opacity: .45; }
+
+  .inner { position: relative; z-index: 1; }
+
+  .header { text-align: center; margin-bottom: 30px; }
+  .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: .12em;
+    margin-bottom: 4px;
+  }
+  .name {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 56px;
+    color: var(--coral);
+    line-height: 1.05;
+    margin: 0 0 4px;
+    text-shadow: 0 2px 4px rgba(180, 80, 80, .12);
+  }
+  .subhead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--text-soft);
+    margin: 0;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0 22px;
+    color: var(--gold);
+    font-size: 12px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    max-width: 80px;
+  }
+
+  .lead {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 15px;
+    margin: 0 4px 26px;
+  }
+
+  form { display: flex; flex-direction: column; gap: 18px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    border: 1.5px solid #e6d5cc;
+    background: var(--cream-deep);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text);
+    transition: border-color .15s, background .15s, box-shadow .15s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select:focus, input[type="number"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--coral);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(216, 110, 110, .14);
+  }
+
+  /* radio attendance pill */
+  .pill-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 8px;
+    border: 1.5px solid #e6d5cc;
+    border-radius: 12px;
+    background: var(--cream-deep);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: .04em;
+    color: var(--text);
+    transition: all .15s;
+    user-select: none;
+  }
+  .pill-label .ico { margin-right: 6px; font-size: 16px; }
+  .pill input:checked + .pill-label {
+    background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+    color: #fff;
+    border-color: var(--coral-deep);
+    box-shadow: 0 6px 18px -8px var(--coral-deep);
+  }
+  .pill input:focus-visible + .pill-label {
+    box-shadow: 0 0 0 4px rgba(216, 110, 110, .25);
+  }
+
+  /* Conditional block (guests + children + menu) */
+  .conditional {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+    max-height: 600px;
+    transition: max-height .35s ease;
+  }
+  .conditional.hidden { max-height: 0; }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    top: 50%; right: 16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-soft);
+    font-size: 14px;
+  }
+
+  /* Stepper for numbers */
+  .stepper {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid #e6d5cc;
+    background: var(--cream-deep);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .stepper button {
+    border: none;
+    background: transparent;
+    width: 56px;
+    font-size: 22px;
+    color: var(--coral);
+    cursor: pointer;
+    transition: background .12s;
+  }
+  .stepper button:hover, .stepper button:focus {
+    background: rgba(216, 110, 110, .10);
+    outline: none;
+  }
+  .stepper input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    -moz-appearance: textfield;
+  }
+  .stepper input::-webkit-outer-spin-button,
+  .stepper input::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+
+  /* submit */
+  .submit {
+    margin-top: 8px;
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--coral), var(--rose-deep));
+    color: #fff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    cursor: pointer;
+    box-shadow: 0 12px 28px -10px var(--rose-deep);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 32px -10px var(--rose-deep);
+  }
+  .submit:active { transform: translateY(0); }
+  .submit[disabled] {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .helper {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 12px;
+    margin-top: 18px;
+  }
+
+  .thanks {
+    text-align: center;
+    padding: 18px 8px;
+  }
+  .thanks .icon {
+    font-size: 56px;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+  .thanks h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--rose-deep);
+    margin: 0 0 8px;
+  }
+  .thanks p {
+    color: var(--text-soft);
+    margin: 4px 0;
+  }
+
+  .err {
+    background: #fce4e1;
+    color: #8b3535;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: none;
+  }
+  .err.show { display: block; }
+
+  .footer-flowers {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 4px;
+    opacity: .6;
+  }
+
+  @media (max-width: 380px) {
+    .card { padding: 28px 18px 32px; border-radius: 18px; }
+    .name { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="heart h1">♥</span>
+    <span class="heart h2">♥</span>
+    <span class="heart h3">♥</span>
+    <span class="heart h4">♥</span>
+
+    <div class="inner" id="content">
+      <header class="header">
+        <p class="eyebrow">— invitație la botez —</p>
+        <h1 class="name">Olivia Ilaria</h1>
+        <p class="subhead">Sâmbătă, 4 Iulie 2026</p>
+      </header>
+
+      <div class="divider">♥</div>
+
+      <p class="lead">Te rugăm să ne confirmi prezența până la <strong>20 iunie 2026</strong> ca să ne pregătim de petrecere.</p>
+
+      <div class="err" id="err"></div>
+
+      <form id="form" novalidate>
+        <div>
+          <label for="name">Nume</label>
+          <input type="text" id="name" name="name" required autocomplete="name"
+                 placeholder="Numele și prenumele tău">
+        </div>
+
+        <div>
+          <label>Vei fi cu noi?</label>
+          <div class="pill-group">
+            <label class="pill">
+              <input type="radio" name="attending" value="Da" required>
+              <span class="pill-label"><span class="ico">♥</span>Da, vin!</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="attending" value="Nu" required>
+              <span class="pill-label">Nu pot ajunge</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="conditional" id="conditional">
+          <div>
+            <label for="guests">Număr adulți</label>
+            <div class="stepper">
+              <button type="button" id="dec-guests" aria-label="minus">−</button>
+              <input type="number" id="guests" name="guests" min="1" max="10" value="1">
+              <button type="button" id="inc-guests" aria-label="plus">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="children">Număr copii</label>
+            <div class="stepper">
+              <button type="button" id="dec-children" aria-label="minus">−</button>
+              <input type="number" id="children" name="children" min="0" max="10" value="0">
+              <button type="button" id="inc-children" aria-label="plus">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="submit" type="submit" id="submitBtn">Trimite confirmarea</button>
+      </form>
+
+      <p class="helper">Pentru orice nelămurire ne poți suna oricând la numerele din invitație.</p>
+    </div>
+
+    <div class="inner thanks" id="thanks" style="display:none;">
+      <div class="icon">♥</div>
+      <h2>Mulțumim din suflet!</h2>
+      <p id="thanks-msg">Am primit confirmarea ta. Abia așteptăm să fim împreună la botezul Oliviei.</p>
+      <p style="margin-top:18px; font-family:'Pinyon Script', cursive; font-size:32px; color:var(--coral);">Cu drag, Antonia &amp; Tiberiu</p>
+    </div>
+
+    <div class="footer-flowers">❀ ❀ ❀</div>
+  </main>
+
+<script>
+  /* ==========================================================
+     IMPORTANT: lipește aici URL-ul Apps Script după deploy.
+     Vezi pasul 4 în INSTRUCTIUNI.md.
+     Exemplu format:
+       const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz.../exec";
+     ========================================================== */
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4NQLjclDrSUmBELIE7skFHtw0eWoxP1vlYfBIxoUHzlm6CyQp5l41KMBk6WubC5FN/exec";
+
+  const form        = document.getElementById('form');
+  const cond        = document.getElementById('conditional');
+  const submitBtn   = document.getElementById('submitBtn');
+  const errBox      = document.getElementById('err');
+  const content     = document.getElementById('content');
+  const thanks      = document.getElementById('thanks');
+  const thanksMsg   = document.getElementById('thanks-msg');
+  const guestsInput   = document.getElementById('guests');
+  const childrenInput = document.getElementById('children');
+
+  // Conditional show/hide of guests/children/menu based on attendance
+  document.querySelectorAll('input[name="attending"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const attending = document.querySelector('input[name="attending"]:checked');
+      if (attending && attending.value === 'Nu') {
+        cond.classList.add('hidden');
+      } else {
+        cond.classList.remove('hidden');
+      }
+    });
+  });
+
+  // stepper buttons
+  document.getElementById('inc-guests').addEventListener('click', () => {
+    guestsInput.value = Math.min(10, (parseInt(guestsInput.value) || 1) + 1);
+  });
+  document.getElementById('dec-guests').addEventListener('click', () => {
+    guestsInput.value = Math.max(1, (parseInt(guestsInput.value) || 1) - 1);
+  });
+  document.getElementById('inc-children').addEventListener('click', () => {
+    childrenInput.value = Math.min(10, (parseInt(childrenInput.value) || 0) + 1);
+  });
+  document.getElementById('dec-children').addEventListener('click', () => {
+    childrenInput.value = Math.max(0, (parseInt(childrenInput.value) || 0) - 1);
+  });
+
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add('show');
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function hideError() { errBox.classList.remove('show'); }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideError();
+
+    const name = document.getElementById('name').value.trim();
+    const attending = document.querySelector('input[name="attending"]:checked');
+
+    if (!name) { showError('Te rugăm să completezi numele.'); return; }
+    if (!attending) { showError('Te rugăm să alegi dacă vii sau nu.'); return; }
+
+    const data = {
+      name: name,
+      attending: attending.value,
+      guests:   attending.value === 'Da' ? document.getElementById('guests').value   : '',
+      children: attending.value === 'Da' ? document.getElementById('children').value : '',
+    };
+
+    if (APPS_SCRIPT_URL === 'PASTE_URL_HERE') {
+      showError('Configurarea nu este completă: lipsește URL-ul Apps Script. (Mesaj pentru organizator)');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Se trimite...';
+
+    try {
+      const body = new URLSearchParams(data).toString();
+      const resp = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: body,
+      });
+      if (!resp.ok) throw new Error('Server response ' + resp.status);
+
+      content.style.display = 'none';
+      if (data.attending === 'Nu') {
+        thanksMsg.textContent = 'Am primit mesajul tău. Vei fi cu noi în gând în această zi specială.';
+      }
+      thanks.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      console.error(err);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Trimite confirmarea';
+      showError('Nu s-a putut trimite confirmarea. Verifică conexiunea și încearcă din nou. Dacă problema persistă, sună-ne direct.');
+    }
+  });
+</script>
+</body>
+</html>
